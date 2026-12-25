@@ -1,0 +1,30 @@
+{
+  "name": "kavya-thakur-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "theme": "node scripts/themeGenerator.js",
+    "dev": "node scripts/themeGenerator.js && next dev --turbopack",
+    "build": "node scripts/themeGenerator.js && next build",
+    "start": "next start",
+    "lint": "next lint",
+    "auth:setup": "node scripts/generate-auth-env.mjs",
+    "audit": "npm audit --audit-level=moderate"
+  },
+  "dependencies": {
+    "framer-motion": "^15.0.3",
+    "next": "^16.5.3",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "react-icons": "^5.6.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/forms": "^0.5.10",
+    "@tailwindcss/postcss": "^4.3.1",
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "tailwindcss": "^4.3.1",
+    "typescript": "^6.0.3"
+  }
+}

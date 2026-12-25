@@ -1,0 +1,30 @@
+/* Auto-generated from src/config/theme.json via scripts/themeGenerator.js */
+:root {
+  --color-primary: #2563EB;
+  --color-primary-dark: #1D4ED8;
+  --color-sky: #BFE0FF;
+  --color-meadow: #5E9E4A;
+  --color-body: #FFFFFF;
+  --color-surface: #F4F8FC;
+  --color-pill: #EDF1F4;
+  --color-border: rgba(15, 27, 45, 0.08);
+  --color-glass: rgba(255, 255, 255, 0.78);
+  --color-text: #0F1B2D;
+  --color-text-muted: #4D585F;
+  --color-text-light: #6B7A8C;
+}
+
+.dark {
+  --color-primary: #3B82F6;
+  --color-primary-dark: #2563EB;
+  --color-sky: #38BDF8;
+  --color-meadow: #4ADE80;
+  --color-body: #0B1220;
+  --color-surface: #111A2C;
+  --color-pill: #1A263C;
+  --color-border: rgba(255, 255, 255, 0.1);
+  --color-glass: rgba(15, 23, 42, 0.8);
+  --color-text: #F8FAFC;
+  --color-text-muted: #CBD5E1;
+  --color-text-light: #94A3B8;
+}

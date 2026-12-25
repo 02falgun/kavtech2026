@@ -1,0 +1,266 @@
+@import "tailwindcss";
+@import "./theme-generated.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@plugin "@tailwindcss/forms";
+
+:root {
+  color-scheme: light;
+  --ease-spring: cubic-bezier(0.34, 1.2, 0.64, 1);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-card: 0 10px 30px rgba(20, 45, 75, 0.06);
+  --shadow-frame: 0 30px 80px rgba(15, 35, 65, 0.16);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-body);
+    color: var(--color-text);
+    font-family: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--color-body);
+    color: var(--color-text);
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", system-ui, sans-serif;
+    letter-spacing: -0.03em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+/* Glossy pill button outer halo wrapper (reference motion & surface language) */
+.cta-halo {
+  display: inline-flex;
+  padding: 5px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.72), 0 10px 28px rgba(37, 99, 235, 0.14);
+}
+
+.cta-halo-dark {
+  display: inline-flex;
+  padding: 5px;
+  border-radius: 9999px;
+  background: rgba(15, 27, 45, 0.06);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: inset 0 0 0 1px rgba(15, 27, 45, 0.08);
+}
+
+.cta-blue-gloss {
+  background: linear-gradient(180deg, #3B82F6 0%, #2563EB 100%);
+  box-shadow:
+    0 12px 26px -6px rgba(37, 99, 235, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.36);
+}
+
+.cta-blue-gloss:hover {
+  background: linear-gradient(180deg, #2F78F2 0%, #1D4ED8 100%);
+  box-shadow:
+    0 16px 32px -8px rgba(37, 99, 235, 0.56),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+/* Soft glass surfaces */
+.glass-nav {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow:
+    0 14px 40px rgba(15, 27, 45, 0.11),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.92),
+    0 0 0 1px rgba(15, 27, 45, 0.08);
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.68);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+}
+
+.card-elevated {
+  border-radius: 24px;
+  border: 1px solid #E1E7EF;
+  background: #FFFFFF;
+  box-shadow: var(--shadow-card);
+}
+
+.sky-panel-gradient {
+  background: linear-gradient(180deg, #BFE0FF 0%, #D4E8FB 48%, #EAF3FC 100%);
+}
+
+/* Atmospheric floor dissolve */
+.hero-floor-fade {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.72) 55%, #FFFFFF 100%);
+}
+
+/* Subtle dot-grid canvas behind hub diagram */
+.hub-dot-grid {
+  background-color: #F4F8FC;
+  background-image: radial-gradient(rgba(15, 27, 45, 0.11) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Blend light-background generated clouds & 3D icons smoothly */
+.blend-screen {
+  mix-blend-mode: screen;
+}
+
+.blend-multiply {
+  mix-blend-mode: multiply;
+}
+
+/* CSS Keyframe Loops (strictly respecting prefers-reduced-motion) */
+@keyframes cloudDriftA {
+  0% { transform: translateX(-6%) translateY(0px); }
+  50% { transform: translateX(8%) translateY(-6px); }
+  100% { transform: translateX(-6%) translateY(0px); }
+}
+
+@keyframes cloudDriftB {
+  0% { transform: translateX(6%) translateY(0px); }
+  50% { transform: translateX(-9%) translateY(5px); }
+  100% { transform: translateX(6%) translateY(0px); }
+}
+
+@keyframes cloudDriftC {
+  0% { transform: translateX(-4%) translateY(2px); }
+  50% { transform: translateX(7%) translateY(-5px); }
+  100% { transform: translateX(-4%) translateY(2px); }
+}
+
+@keyframes floatBob {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-9px); }
+}
+
+@keyframes floatBobSoft {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes marqueeLeft {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes marqueeRight {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0%); }
+}
+
+@keyframes slotCycle {
+  0%, 18% { transform: translateY(0%); }
+  25%, 43% { transform: translateY(-20%); }
+  50%, 68% { transform: translateY(-40%); }
+  75%, 93% { transform: translateY(-60%); }
+  100% { transform: translateY(-80%); }
+}
+
+@keyframes meadowBreeze {
+  0% { transform: scale(1.04) translate(0%, 0%); }
+  50% { transform: scale(1.08) translate(-1.2%, -0.8%); }
+  100% { transform: scale(1.04) translate(0%, 0%); }
+}
+
+@keyframes dashTravel {
+  to { stroke-dashoffset: -48; }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.45; transform: scale(1); }
+  50% { opacity: 0.9; transform: scale(1.06); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cloud-loop-1 { animation: cloudDriftA 48s ease-in-out infinite; }
+  .cloud-loop-2 { animation: cloudDriftB 64s ease-in-out infinite; }
+  .cloud-loop-3 { animation: cloudDriftC 56s ease-in-out infinite; }
+  .bob-card-1 { animation: floatBob 4.4s ease-in-out infinite; }
+  .bob-card-2 { animation: floatBobSoft 5.2s ease-in-out infinite 0.7s; }
+  .bob-card-3 { animation: floatBob 5.8s ease-in-out infinite 1.3s; }
+  .bob-card-4 { animation: floatBobSoft 4.8s ease-in-out infinite 0.4s; }
+  .marquee-left { animation: marqueeLeft 34s linear infinite; }
+  .marquee-right { animation: marqueeRight 38s linear infinite; }
+  .slot-cycle { animation: slotCycle 11s var(--ease-smooth) infinite; }
+  .meadow-breeze { animation: meadowBreeze 14s ease-in-out infinite; }
+  .hub-dash { animation: dashTravel 2.8s linear infinite; }
+  .pulse-glow { animation: pulseGlow 3.6s ease-in-out infinite; }
+}
+
+.marquee-wrapper:hover .marquee-left,
+.marquee-wrapper:hover .marquee-right {
+  animation-play-state: paused;
+}
+
+.marquee-mask {
+  mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+}
+
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 480px;
+}
+
+/* Smooth native details accordion (matching reference timing) */
+details.faq-item summary {
+  list-style: none;
+}
+
+details.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+details.faq-item .faq-plus-bar {
+  transition: transform 0.35s var(--ease-smooth);
+}
+
+details.faq-item[open] .faq-plus-bar {
+  transform: rotate(90deg);
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  details.faq-item::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+    transition: block-size 0.4s var(--ease-smooth), content-visibility 0.4s var(--ease-smooth);
+    transition-behavior: allow-discrete;
+  }
+
+  details.faq-item:not([open])::details-content {
+    block-size: 0;
+  }
+}
+
+/* Subtle horizontal reel progress */
+@keyframes reelProgress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.reel-progress-bar {
+  transform-origin: left center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reel-progress-bar {
+    animation: reelProgress 5s linear forwards;
+  }
+}
