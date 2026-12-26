@@ -1,9 +1,9 @@
 # Kavya Kumar Thakur — Personal Portfolio (`kavtech2026`)
 
-Multi-page personal software engineering portfolio built with **Next.js 16** (App Router, Turbopack, SSG + ISR), **React 19**, **TypeScript**, and **Tailwind CSS 4**, featuring an unlisted split-screen **Console** (`/signin` → `/console`) for updating Projects and Experience with a real-time side-by-side preview.
+Multi-page personal software engineering portfolio built with **Next.js 16** (App Router, Turbopack, SSG + ISR), **React 19**, **TypeScript**, and **Tailwind CSS 4**, backed by **Supabase PostgreSQL** with Row-Level Security and an unlisted split-screen **Console** (`/signin` → `/console`) for updating Projects and Experience with a real-time side-by-side preview.
 
 ## Highlights
-- **Multi-page architecture** — Static HTML generation (`revalidate = 3600`) with instant on-demand revalidation after console edits:
+- **Multi-page architecture** — Static HTML generation with ISR & instant on-demand revalidation after console edits:
   - `/` — Home (hero showcase reel, `developer.json` profile card, skills bento, static LeetCode stats, tech marquee, 3-step engineering process, hub diagram, experience & education preview, FAQ)
   - `/projects` — Filterable projects archive (`All`, `AI`, `Web`, `Mobile`), featuring **GFS Connect**, **RecoverAI**, **eBill**, **CipherSQLStudio**, **AI Movie Insight Builder**, and **KaroStartup Landing Page**
   - `/experience` — Three internships (**SculpX Techlabs**, **Verastix Pvt. Ltd.**, **Terabyte Innovations Pvt. Ltd.**) & Education (B.Tech CSE, Sharda University — 8.25 CGPA, 100% EdCIL Gov. Scholarship)
@@ -13,9 +13,10 @@ Multi-page personal software engineering portfolio built with **Next.js 16** (Ap
   - `/privacy-policy` — Privacy policy
 - **Unlisted Split-Screen Console (`/signin` → `/console`)**:
   - Not linked in the navbar, footer, `robots.txt`, or `sitemap.xml` (`noindex, nofollow, noarchive`, `Cache-Control: no-store, private`)
+  - Accepts a username login ID or email + password (+ optional 6-digit TOTP MFA code)
   - Left pane: full editor for **Projects** and **Experience** (add, edit, reorder, duplicate, delete, stack tags, impact bullets, card theme presets, import/export JSON)
   - Right pane: live desktop/mobile preview using the exact same `ProjectCard` and `ExperienceCard` components shown publicly
-  - Persists to **Supabase PostgreSQL** with strict **Row-Level Security** (run [`supabase/schema.sql`](supabase/schema.sql) once; public reads via `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, server-only writes via `SUPABASE_SECRET_KEY`), falling back to Upstash Redis or atomic `data/portfolio-content.json` with a 30s in-memory cache
+  - Persists to **Supabase PostgreSQL** with strict **Row-Level Security** (public reads via publishable key, server-only writes via secret key), falling back to Upstash Redis or atomic `data/portfolio-content.json` with a 30s in-memory cache
 
 ## Security & Performance
 See [`SECURITY_CHECKLIST.md`](SECURITY_CHECKLIST.md) for the complete checklist covering:
@@ -26,17 +27,58 @@ See [`SECURITY_CHECKLIST.md`](SECURITY_CHECKLIST.md) for the complete checklist 
 - **0 npm vulnerabilities** (`npm run audit`), compressed assets (**13.5 MB → 2.1 MB**), explicit image dimensions, `fetchPriority="high"` on LCP hero media, native lazy loading, and `content-visibility: auto`
 
 ## Local Setup
-```bash
-npm install
-npm run auth:setup   # generates scrypt password hash, session secret & optional TOTP MFA secret
-npm run dev
-```
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+2. Set up **Supabase** (once):
+   - Open your Supabase Dashboard → **SQL Editor**, paste [`supabase/schema.sql`](supabase/schema.sql), and click **Run**.
+   - This creates `public.portfolio_content`, enables **Row-Level Security** (public `SELECT` only, no public writes), and seeds the initial projects and experience.
+3. Generate console auth credentials:
+   ```bash
+   npm run auth:setup   # generates scrypt password hash, session secret & optional TOTP MFA secret
+   ```
+4. Create `.env.local` (gitignored — never commit!) using [`.env.example`](.env.example) as a template and run:
+   ```bash
+   npm run dev
+   ```
 
-Copy the output of `npm run auth:setup` into `.env.local` (never commit `.env.local`). See [`.env.example`](.env.example) for all optional environment variables.
+## Cloudflare Deployment (Variables & Secrets)
+In Cloudflare (**Settings → Variables and Secrets**), add:
+
+### Variables (Plaintext)
+| Name | Value |
+| :--- | :--- |
+| `NEXT_PUBLIC_SUPABASE_URL` | `https://<your-project-ref>.supabase.co` |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | `sb_publishable_<your-key>` |
+| `CONSOLE_ADMIN_EMAIL` | Your console login ID or email |
+| `CONTACT_TO_EMAIL` | Recipient email for contact inquiries *(optional)* |
+
+### Secrets (Encrypted — server-only)
+| Name | Description |
+| :--- | :--- |
+| `SUPABASE_SECRET_KEY` | Supabase **Secret key** (`sb_secret_...`) for RLS-bypassing writes from `/console`. **Never** prefix with `NEXT_PUBLIC_`. |
+| `CONSOLE_ADMIN_PASSWORD_HASH` | `scrypt:...` hash generated by `npm run auth:setup` |
+| `CONSOLE_SESSION_SECRET` | Random 64-character hex string generated by `npm run auth:setup` |
+
+### Optional Secrets
+| Name | Purpose |
+| :--- | :--- |
+| `CONSOLE_TOTP_SECRET` | Enables 6-digit authenticator app MFA on `/signin` |
+| `CAPTCHA_SECRET` | Separate HMAC signing key for the contact form human check |
+| `RESEND_API_KEY` & `CONTACT_FROM_EMAIL` | Delivers contact form messages via Resend |
+| `TURNSTILE_SECRET_KEY` | Server-side Cloudflare Turnstile bot verification for `/api/contact` |
+| `UPSTASH_REDIS_REST_URL` & `UPSTASH_REDIS_REST_TOKEN` | Distributed rate limiting across edge nodes |
+
+### Cloudflare Notes
+- Enable the `nodejs_compat` compatibility flag (auth and TOTP use `node:crypto`).
+- Run [`supabase/schema.sql`](supabase/schema.sql) and set `SUPABASE_SECRET_KEY` before deploying (edge hosts have no writable disk for local JSON).
+- Enable **Always Use HTTPS**, **Managed WAF**, and **Bot Fight Mode** in the Cloudflare dashboard.
+- Redeploy after adding Variables & Secrets so `NEXT_PUBLIC_*` values are baked into the build.
 
 ## Scripts
 - `npm run dev` — Regenerate theme CSS and start Next.js dev server (Turbopack)
 - `npm run build` — Regenerate theme CSS and build production static output
 - `npm run start` — Start production server
-- `npm run auth:setup` — Generate hashed admin credentials, session secret, and TOTP MFA URI
+- `npm run auth:setup` — Generate hashed admin credentials, session secret, and optional TOTP MFA URI
 - `npm run audit` — Run `npm audit --audit-level=moderate`
