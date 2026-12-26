@@ -207,11 +207,13 @@ export default function ConsoleWorkspace({
   initialContent,
   adminEmail,
   storageMode,
+  supabaseWriteReady = false,
   mfaEnabled,
 }: {
   initialContent: PortfolioContent;
   adminEmail: string;
-  storageMode: "upstash-redis" | "local-json";
+  storageMode: "supabase" | "upstash-redis" | "local-json";
+  supabaseWriteReady?: boolean;
   mfaEnabled: boolean;
 }) {
   const router = useRouter();
@@ -378,9 +380,15 @@ export default function ConsoleWorkspace({
       setSavedSnapshot(
         JSON.stringify({ projects: data.content.projects, experience: data.content.experience })
       );
+      const storageLabel =
+        data.storage === "supabase"
+          ? "Supabase"
+          : data.storage === "upstash-redis"
+            ? "Upstash Redis"
+            : "local JSON";
       setStatusMsg({
         kind: "ok",
-        text: `Published live (${data.storage === "upstash-redis" ? "Upstash Redis" : "local JSON"}) and revalidated public pages.`,
+        text: `Published live (${storageLabel}) and revalidated public pages.`,
       });
     } catch {
       setStatusMsg({ kind: "error", text: "Network error while saving." });
@@ -460,7 +468,11 @@ export default function ConsoleWorkspace({
                   {isDirty ? "Unsaved changes" : "Synced"}
                 </span>
                 <span className="hidden rounded-full bg-[#EDF1F4] px-2 py-0.5 text-[10px] font-semibold text-[#4D585F] sm:inline-flex">
-                  {storageMode === "upstash-redis" ? "Upstash Redis" : "Local JSON"}
+                  {storageMode === "supabase"
+                    ? "Supabase"
+                    : storageMode === "upstash-redis"
+                      ? "Upstash Redis"
+                      : "Local JSON"}
                 </span>
                 {mfaEnabled && (
                   <span className="hidden items-center gap-1 rounded-full bg-[#EEF5FF] px-2 py-0.5 text-[10px] font-bold text-[#2563EB] md:inline-flex">
@@ -1146,12 +1158,20 @@ export default function ConsoleWorkspace({
             </div>
           </div>
 
+          {storageMode === "supabase" && !supabaseWriteReady && (
+            <p className="mt-3 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-2.5 text-[11px] leading-relaxed text-amber-900">
+              Supabase read connection is configured, but saving requires adding{" "}
+              <code className="font-mono font-semibold">SUPABASE_SECRET_KEY</code> (server-only,
+              never <code className="font-mono">NEXT_PUBLIC_</code>) so Row-Level Security blocks
+              public writes. Run <code className="font-mono font-semibold">supabase/schema.sql</code>{" "}
+              once in Supabase SQL Editor.
+            </p>
+          )}
           {storageMode === "local-json" && (
             <p className="mt-3 rounded-2xl border border-[#DCE8F6] bg-[#EEF5FF]/70 px-4 py-2.5 text-[11px] leading-relaxed text-[#1E3A5F]">
               Saving writes atomically to <code className="font-mono">data/portfolio-content.json</code>{" "}
-              and refreshes public pages immediately. For serverless hosts with read-only disks
-              (like Vercel), add <code className="font-mono">UPSTASH_REDIS_REST_URL</code> and{" "}
-              <code className="font-mono">UPSTASH_REDIS_REST_TOKEN</code> or click Export JSON.
+              and refreshes public pages immediately. For serverless hosts (like Vercel), configure
+              Supabase (<code className="font-mono">supabase/schema.sql</code>) or Upstash Redis.
             </p>
           )}
         </section>

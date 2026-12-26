@@ -24,7 +24,7 @@ This project implements the application-layer controls for security and high-tra
 1. Run `npm run auth:setup` locally to generate your `scrypt` password hash, session secret, and optional TOTP MFA secret.
 2. Copy the printed lines into `.env.local` (for local dev) and into your hosting provider's encrypted environment variables (for production).
 3. Scan the printed `otpauth://` URI in Google Authenticator / Authy / 1Password.
-4. For persistent edits on serverless hosts (e.g., Vercel), configure `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`.
+4. For persistent edits with **Supabase** (recommended on Vercel/serverless): run [`supabase/schema.sql`](supabase/schema.sql) in the Supabase SQL Editor, then set `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, and server-only `SUPABASE_SECRET_KEY` (never expose the secret key with `NEXT_PUBLIC_`). Upstash Redis is also supported as an alternative.
 5. Push this repo to your new GitHub repository with:
    ```bash
    git remote add origin <your-new-github-url>

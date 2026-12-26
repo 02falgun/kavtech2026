@@ -80,13 +80,13 @@ export async function PUT(request: NextRequest) {
       { ok: true, content: result.data, storage: result.storage },
       { headers: NO_STORE_HEADERS }
     );
-  } catch {
+  } catch (err) {
+    const message =
+      err instanceof Error && err.message
+        ? err.message
+        : "Could not persist changes on this host. Configure Supabase (SUPABASE_SECRET_KEY) or Upstash Redis, or use Export JSON.";
     return NextResponse.json(
-      {
-        ok: false,
-        error:
-          "Could not persist changes on this host. If deployed on a read-only filesystem, configure UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN or use Export JSON.",
-      },
+      { ok: false, error: message },
       { status: 500, headers: NO_STORE_HEADERS }
     );
   }

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import ConsoleWorkspace from "@/components/ConsoleWorkspace";
 import { getAuthConfig, getServerSession } from "@/lib/auth";
-import { getStorageMode, readPortfolioContent } from "@/lib/content-store";
+import { getStorageMode, hasSupabaseWriteKey, readPortfolioContent } from "@/lib/content-store";
 
 export const dynamic = "force-dynamic";
 
@@ -25,6 +25,7 @@ export default async function ConsolePage() {
       initialContent={content}
       adminEmail={session.email}
       storageMode={getStorageMode()}
+      supabaseWriteReady={hasSupabaseWriteKey()}
       mfaEnabled={authConfig.mfaEnabled}
     />
   );

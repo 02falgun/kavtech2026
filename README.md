@@ -15,7 +15,7 @@ Multi-page personal software engineering portfolio built with **Next.js 16** (Ap
   - Not linked in the navbar, footer, `robots.txt`, or `sitemap.xml` (`noindex, nofollow, noarchive`, `Cache-Control: no-store, private`)
   - Left pane: full editor for **Projects** and **Experience** (add, edit, reorder, duplicate, delete, stack tags, impact bullets, card theme presets, import/export JSON)
   - Right pane: live desktop/mobile preview using the exact same `ProjectCard` and `ExperienceCard` components shown publicly
-  - Persists to **Upstash Redis** when `UPSTASH_REDIS_REST_URL` & `UPSTASH_REDIS_REST_TOKEN` are configured (recommended for Vercel/serverless), or atomically to `data/portfolio-content.json` with a 30s in-memory cache
+  - Persists to **Supabase PostgreSQL** with strict **Row-Level Security** (run [`supabase/schema.sql`](supabase/schema.sql) once; public reads via `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, server-only writes via `SUPABASE_SECRET_KEY`), falling back to Upstash Redis or atomic `data/portfolio-content.json` with a 30s in-memory cache
 
 ## Security & Performance
 See [`SECURITY_CHECKLIST.md`](SECURITY_CHECKLIST.md) for the complete checklist covering:
