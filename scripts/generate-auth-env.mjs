@@ -34,7 +34,7 @@ function prompt(rl, query) {
 async function main() {
   const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
   try {
-    const email = (await prompt(rl, "Admin email [kavyathakur449@gmail.com]: ")).trim() || "kavyathakur449@gmail.com";
+    const email = (await prompt(rl, "Admin login ID or email [kavyathakur449@gmail.com]: ")).trim() || "kavyathakur449@gmail.com";
     const password = (await prompt(rl, "Admin password (min 12 chars): ")).trim();
     if (password.length < 12) {
       console.error("Password must be at least 12 characters.");

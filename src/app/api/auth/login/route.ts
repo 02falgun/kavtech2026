@@ -72,7 +72,7 @@ export async function POST(request: NextRequest) {
 
   if (!email || !password || email.length > 200 || password.length > 256) {
     return NextResponse.json(
-      { ok: false, error: "Invalid email or password." },
+      { ok: false, error: "Invalid login ID or password." },
       { status: 400, headers: NO_STORE_HEADERS }
     );
   }

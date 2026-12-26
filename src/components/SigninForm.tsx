@@ -95,17 +95,17 @@ export default function SigninForm({
       <form onSubmit={handleSubmit} className="mt-6 space-y-4">
         <div>
           <label htmlFor="signin-email" className="mb-1.5 block text-sm font-semibold text-[#0F1B2D]">
-            Admin Email
+            Login ID or Email
           </label>
           <input
             id="signin-email"
             name="email"
-            type="email"
+            type="text"
             autoComplete="username"
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="you@example.com"
+            placeholder="Enter login ID or email"
             className="w-full rounded-2xl border-[#E1E7EF] bg-[#F4F8FC] px-4 py-3 text-sm text-[#0F1B2D] focus:border-[#2563EB] focus:bg-white focus:ring-[#2563EB]"
           />
         </div>
